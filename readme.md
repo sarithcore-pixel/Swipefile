@@ -1,41 +1,41 @@
-# Project Brief: Swipefile (working name)
+cat > /mnt/user-data/outputs/project-brief.md << 'EOF'
+# Project Brief: [Name TBD]
 
 ## What it is
-A Windows desktop app that's a genuine home for UI/UX inspiration — capture references from anywhere, arrange them on Figma-style canvases, and (eventually) pull directly from the big design-inspiration sites designers already use. One place inspiration actually lives, instead of being scattered across screenshot folders, a Figma page, and five browser tabs.
+A Windows desktop app that gives UI/UX designers instant, system-wide access to the small visual building blocks they reach for constantly — icons, simple illustrations, UI elements (buttons, badges, avatars), and color/gradient palettes — without switching tabs or leaving whatever app they're currently working in (Figma, an IDE, Photoshop, anywhere).
 
 ## The problem
-Right now, a designer's inspiration workflow is fragmented: screenshot something interesting into a folder, paste it into a Figma page to look at later, separately browse Mobbin or Pageflows in a browser tab, bookmark a Dribbble shot somewhere else. None of it lives together, and none of it feels good to actually sit inside and think in.
+Figma has solved icon search reasonably well, but only inside Figma, via plugins. The moment a designer steps outside Figma — writing the actual component in VS Code, working in Photoshop or Sketch, or just referencing something while coding — that convenience disappears entirely. Reviewers of Figma's own icon plugins note designers "constantly leave Figma to hunt icons," which shows how common this friction already is even within one app; it's worse everywhere else. On Windows specifically, there's no equivalent to Mac's IconJar to fall back on either.
 
 ## The solution
-Three pillars, working as one app:
+A lightweight, always-available desktop tool (global hotkey to summon, works over any app) that provides fast search and one-click insert/copy for:
+1. **Icons** — search across your own saved sets, insert as SVG/PNG directly wherever your cursor is
+2. **Simple illustrations & UI elements** — small reusable visual pieces (badges, avatars, simple illustrations) that follow the same fast-search-and-drop pattern as icons
+3. **Color & gradient palettes** — saved swatches and gradients, one click to copy a hex code or apply a gradient, solving the same "I need this while coding, not designing" gap as icons
 
-1. **Smart capture** — a global hotkey with window/element boundary detection (click to capture a clean window, no manual dragging) and native scroll capture for long panels or pages. The friction-free way things get in.
-2. **Canvas boards** — an infinite pan/zoom canvas (Figma-style) where captured references get arranged freely into real moodboards, not just filed into a flat grid. The way it feels to actually work in it.
-3. **Growth: direct access to big inspiration sources** — long-term, integrating directly with sites like Mobbin and Pageflows (starting with a universal "save this" mechanism that works everywhere, growing into official partnerships once there's real traction) so the big curated libraries feed into the same home instead of living in a separate tab.
+This deliberately stays narrower than a general asset manager (no photos, no arbitrary file types, no full file-management system) — it's specifically the small, frequently-reused visual pieces designers reach for many times a day, available system-wide rather than trapped inside one app's plugin ecosystem.
 
 ## Why this, why now
-No single tool currently unifies "capture your own references," "arrange them spatially," and "pull from the design libraries you already pay for or browse." Each piece exists somewhere in isolation (screenshot tools, PureRef/Eagle for boards, Mobbin/Pageflows as content sources) — nothing brings them together into one place that feels like home.
+- Figma plugins prove the underlying pain is real and common enough to need solving — they just can't solve it outside Figma by definition, since a plugin is bound to its host app.
+- IconJar proves designers will adopt and pay for a focused, non-Figma-bound version of this — but it's Mac-only, leaving Windows designers with no direct equivalent.
+- Broadening slightly beyond "just icons" (adding UI elements and color palettes) avoids the "too thin to be exciting" problem of a pure icon tool, while staying tight enough to avoid becoming a general asset manager (which is Eagle's already-occupied territory).
 
 ## Core features (v1)
-- Global hotkey capture with window/element boundary detection
-- Manual region select fallback with post-capture crop adjustment
-- Native app scroll capture (stitched full-length images)
-- Local library: grid view, tagging, search/filter
-- Infinite canvas boards: drag, resize, rotate, multi-select, sticky notes, persisted layout
+- Global hotkey to summon a fast search overlay from anywhere in Windows
+- Icon library: search, tag, one-click copy/insert as SVG or PNG
+- UI element library: same fast search/insert pattern for saved illustrations, badges, avatars
+- Color & gradient palette library: saved swatches, one-click copy of hex/gradient values
+- Personal organization: tagging and collections across all three content types
 
-## Capture model: library-first
-Every capture always lands in the unsorted library first — no board is ever forced at the moment of capture. Boards reference library items rather than owning copies, so one saved reference can live on multiple boards, or none at all, and gets organized whenever the user chooses to, not on the spot. This removes decision-pressure from the capture moment (e.g. snipping a random cool website mid-way through building an unrelated "web agency inspiration" board) while keeping organization fully available afterward through drag-and-drop from the library onto any board.
-
-## Growth phases (post-v1)
-- Browser extension for one-click saving from any website
-- Universal "save to [app]" mechanism, laying groundwork for official Mobbin/Pageflows integration
-- Color palette extraction from captures
-- AI-based auto-tagging by screen type
-- Exporting boards as image/PDF
-- Team/shared boards
+## Deferred to later phases
+- Team/shared libraries
+- Direct plugin-style integration inside Figma/Sketch (once there's real user traction)
+- Style-matching/smart suggestions based on what's already used in a project
+- Cloud sync across devices
 
 ## Tech approach
 Built with Kotlin Multiplatform (Compose Multiplatform for Desktop), targeting Windows first. Local SQLite database — everything runs and stays on the user's machine, no account required to use it.
 
 ## Status
-In active development, building in stages: capture mechanics → library/organization → canvas → growth features.
+In active development, scoping the v1 feature set before development begins.
+EOF
