@@ -1,2 +1,0 @@
-  google-play-scraper
-  flask
